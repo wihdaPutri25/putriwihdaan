@@ -1,0 +1,303 @@
+<!DGCTYPE ttmh
+<html lang="id">
+<head>
+    <meta charset—"UTF-8">
+    <meta name="viewport" content=”width=device-width, initial-scale=1.0">
+    <title>lo-Uo Lists/title>
+    <style>
+        * {
+           mergin: 0;
+           pa**ing: 0;
+           box-sizing: border-box;
+        }
+    body (
+         font-fomily: 'Segoe UI', Tahoma, Geneva, Verdant, Oanm-merif;
+         background: linear-gradient(135deg, f667eea 0%, #764ba2 100%); min-height: l00vh;
+         justify-content: center:
+         align-iteme: center;
+         padding: 20p;
+    )
+
+    .container (
+        background: white:
+        border-radius: 15px;
+        bo*-shadow: 0 20p* 60p* rgba(0, 0, 0, 0.3); padding: 30px:
+        max-width: 500px;
+        width: 100%;
+    )
+
+     h1	(
+        
+     )
+
+
+
+
+
+*	(
+ 
+
+text-align: center;
+
+mergin-bottom: P5p*;
+font-size: 28px;
+ 
+
+.input-settion ( display: flex; qap: l0px I
+margin-bottom: 25px;
+
+
+4todoInput (
+flex: 1;
+padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px;
+font-size: l5px; outline: none;
+transition: border-color 0.3s:
+
+
+4todoInput:focus  f
+border-color. #667eea;
+
+
+4addBtn {
+padding: 12px 25px; background: #667eea; color: white; border: none; border-radius: 8px: font-size: 15px; font-weight: 600; cursor: pointer;
+transition: background 0.3s;
+
+
+4addBin : hover	l Jz•aokqcound :	# 5 5 68d3 ,
+
+
+4searchInput {
+ 
+width: 100%:
+padding :  1Opx  15px, border: 2px solid #e0e0e0; border-radius: 8px;
+font-size: 14px;
+margin-bottom: 20px; outline: none;
+
+
+#searohInput:focus {
+border-color: #667eea;
+
+
+
+list-style: none;
+padding: 0;
+
+
+.todo-item {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 15px;
+la ckqrounct:	li £8 £9 la: border- radius :		8px i margin-bohhom: 1 Ops; transition: all Q.3s:
+
+
+.todo-item:hover
+background: #e9ecef;
+transform: tram.lated(Spxi;
+
+
+.todo-item.tomp1eted .todo-te*t ( text-decoration: line-through: color: #999;
+ 
+
+.todo-text {
+flex: 1;
+font-size: 15px; color: #333;
+
+
+.btn-group (
+display: flex;
+qap:  8px:
+
+
+. btn	t
+padding:  6px 12px;
+
+border-radius: Spx; bonC- s i ze :	13px; cursor: pointer;
+transition: all 0.3s;
+font-weight: 500;
+
+
+.btn-done (
+background: #10b981:
+color: white;
+
+
+.btn-done:hover {
+background: #059669;
+
+
+.btn-delete (
+background: #ef4444:
+color: white;
+
+
+.btn-delete:hover { background: #dc2G2G;
+ 
+
+.empty-atate I
+text-align: center; color: #999; paB8ing: 40px 20p*; font-sise: [Spx;
+
+
+.otato (
+margin-top: 20px; pa**ing: 15p*; background: ff8f9fa; border-radius: 8px; text-align: center, color: f666;
+font-size: 14px;
+
+</style>
+C/head>
+<body>
+<div class="container">
+<hl>	To-Do List</h1>
+
+<div class-"input-section">
+<input type="text" id="todoInput" placeholder=“Tambahkan tugas baru... “ />
+<button id—"addBtn">Tambah</buttons
+</div>
+
+<inpuL type="text" id=”searchInput” placeholder="	Cari tugas..." />
+
+<ul id=”todoList”></ul >
+
+cdiv cluss="stnts">
+<span id="statsText">Relum ada tugas</span>
+</div> C/dive
+ 
+<script>
+let todos = [];
+let todoidCounter = 0;
+
+// lcuJ frcz lc'al8tcraqe (kc::us feature)
+function loadLromStorage() (
+const saved — localstorage.getItem('todos');
+if (saved) (
+const parsed - JSON.parse(saved); todos — parsed.todos; todoIdCounter = parsed.counter;
+
+
+
+” SR'.'° t* hcRlSt*i’R.„°(*..’. f°Rt".i’°)
+function saveToStorage() (
+localstorage.setItem('todos', JSON.stringify((
+todos: todos
+counter: todoIdCounter
+
+
+
+// Ver.der todo list
+function renderTodos() (
+const todoList = document.getElementById('todoList');
+const searchValue — document.getElementById('searchInput'l.value.toLowerCase();
+
+//  ltdi list
+todoList.innerHTML — ";
+
+// FilLoi’ Lodoz; LdBC  on z;Cd£C?i
+ 
+n
+'tod
+ 
+l
+ter
+ 
+d
+Tod we C se ) i nc  des dea chValoe)
+ 
+
+
+Sho ' eipt/ rtate i f no t:dor
+if (filteredTodos.length === 0) (
+todoLint.innerHTML = 'Cdiv class="empty-state">Tidak ada tugas ditemukan</dive';
+ 
+updatestats(); xetuxn;
+
+
+/’/’ RenJer each; tcJc
+filteredlodos.forLach(todo -> (
+const li — document.createElement('li');
+li.className = 'todo-item $(todo.completed ? 'completed' : ")’;
+
+li.innerHTNL —
+<span class="todo-text”>$(escapeHtml(todo.text))</span>
+<div class-"btn-group">
+<button class="btn btn-done" onclick="toggleComplete($(todo.id))“>
+$(todo.completed ? '	Batal' : '7 Selesai ')
+</buttons
+<button class-"btn btn-delete" onclick-"deleteTodo($ftodo.id))">
+Hapus
+</buttons C/dive
+
+
+todoList.appendChild(li);
+
+
+updatestats();
+
+
+// Add .	todo function addTodo() (
+const inpuL = documcnL.gcLElcmcnLById('todoInput');
+const text = input.value.trim();
+
+£	( Lcx L ===	' ' )	(
+N h	asu k k an  tugas ! ' ) ;
+tuz
+
+
+todos.push((
+ 
+id: todoIdCounter*+, text: text, completed: falee
+
+
+input.value - "; saveToStorage(); renderTodos();
+
+
+// Tc:,:,le ccz¿lete stat':z
+function toggleComplete(id) (
+const todo — todos.find(t —> t.id ——— id);
+if (todo) (
+todo.completed - !todo.completed;
+saveToStorage();
+renderTodos();
+
+
+
+”?'elete to:3o
+function deleteTodo(id) (
+f ’ter(t => t.id !== id);
+sadeToSto’dge
+renderTodos();
+
+
+//’ Uj3dtC Ltd'.i ti
+function updatestats() (
+conet statsText - document.getElementRyTd('statsTeHt'):
+const LoLal = Lodos.lcngLh;
+const completed = todos.filter(t => t.completed).length;
+const pendi ng - total - completed;
+
+if (total === 0) (
+stats7ext.textContent - 'Belum ada tugas';
+) else (
+ntatnText.textContent =  Total: $(total) tugas I  Selesai: $(completed) l  Tersisa: $(pending) ;
+ 
+
+
+
+Escape rT:•: to pie.ent X88
+function escapeHtmI(text) (
+conat div - document.createLlement('div');
+div.textContent — text;
+return div.innerHTML;
+
+
+// Ever:t litter:era
+document.getElementByTd('addBtn').addEventLiStener('click', addTodol :
+
+document.getElementById('todoInput').addEventListener('keypress', (e) => ( if (e.key --- 'Enter') (
+actct'Iocto ( ) ;
+
+
+
+document.getElementDyId('searchInput').addEventListener('input', renderTodos);
+
+„ Ir.itidlize loadFromStorage(); renderTodos();
+</script>
+C/body>
+</html >
